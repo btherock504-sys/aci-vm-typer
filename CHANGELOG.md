@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to ACI VM Typer are documented here.
+
+## v0.6.0 — Continuous Typing
+
+- Added continuous multiline typing mode.
+- Added automatic line-break handling.
+- Added support for blank lines and indentation.
+- Added continuous progress tracking.
+- Added a text-editor confirmation safeguard.
+- Preserved single-line typing mode.
+
+## v0.5.0 — Stability Improvements
+
+- Improved key hold and release timing.
+- Added periodic pauses during typing.
+- Improved modifier key handling.
+- Added additional cancellation and recovery handling.
+- Introduced a slower default typing configuration.
+
+## v0.4.0 — Interface Redesign
+
+- Introduced an Apple-inspired interface.
+- Added an independent pop-out window.
+- Added light and dark themes.
+- Improved layout and button organization.
+- Added collapsible settings.
+
+## v0.3.0 — Workflow Improvements
+
+- Added clipboard paste controls.
+- Added a multiline command workspace.
+- Added line navigation and preview.
+- Added typing speed presets.
+
+## v0.2.0 — VM Detection
+
+- Added embedded VM page detection.
+- Improved pop-out VM detection.
+- Added manual target selection.
+- Improved connection diagnostics.
+
+## v0.1.0 — Initial Prototype
+
+- Introduced browser-level keyboard input.
+- Added text entry and adjustable typing delay.
+- Added countdown and emergency stop controls.
+
+These release notes describe the versions developed during this project. They do not imply that every version was independently tested on multiple VM platforms.
