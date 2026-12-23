@@ -6,6 +6,11 @@ Designed for productivity, with an Apple-inspired interface, adjustable typing s
 
 > **Disclaimer:** This is an independent, unofficial project. It is not affiliated with, endorsed by or maintained by ACI Learning.
 
+## Authors
+
+- HUMANarsonist
+- Gintoki504 (co-author)
+
 ## Features
 
 - **VM Detection:** Detect supported embedded and pop-out ACI Learning VM pages.
