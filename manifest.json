@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ACI VM Typer",
+  "version": "0.6.0",
+  "description": "Compact, user-directed typing utility for authorized ACI training labs.",
+  "permissions": [
+    "debugger",
+    "sidePanel",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://labs.acilearning.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ACI VM Typer"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "minimum_chrome_version": "118",
+  "optional_permissions": [
+    "clipboardRead"
+  ]
+}
