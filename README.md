@@ -11,6 +11,10 @@ Designed for productivity, with an Apple-inspired interface, adjustable typing s
 - HUMANarsonist
 - Gintoki504 (co-author)
 
+## Tutorial
+
+New here? Read the [step-by-step tutorial](TUTORIAL.md) with screenshots for installation, single-command typing and continuous document typing.
+
 ## Features
 
 - **VM Detection:** Detect supported embedded and pop-out ACI Learning VM pages.
@@ -107,6 +111,8 @@ aci-vm-typer/
 ├── lines.js           Line splitting and validation helpers
 ├── tests/             Node.js checks run with mocked Chrome APIs
 ├── README.md
+├── TUTORIAL.md        Step-by-step guide with screenshots
+├── docs/screenshots/  Tutorial images
 ├── CHANGELOG.md
 └── LICENSE
 ```
