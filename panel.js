@@ -16,7 +16,7 @@ function update(){
  $('linecount').textContent=`${selected+1} / ${lines.length}`;
  $('preview').textContent=text||'(empty)';
  const delay=Number($('delay').value),wait=Number($('countdown').value),speedValid=Number.isFinite(delay)&&delay>=30&&delay<=300;
- $('estimate').textContent=valid&&speedValid?`Minimum paced time: ${(Math.max(0,text.length-1)*delay/1000+text.length*.025+(docMode()?(text.slice(0,-1).match(/\n/g)||[]).length*Math.max(0,300-delay)/1000:0)+([...text].filter(c=>/[A-Z~!@#$%^&*()_+{}|:"<>?]/.test(c)).length*.03)+Math.floor(Math.max(0,text.length-1)/16)*.2+.5+wait).toFixed(1)} s (plus browser overhead)`:(!text.trim()?'Paste or type a command to get started.':'Use printable ASCII (4,000 per command or 40,000 per document).');
+ $('estimate').textContent=valid&&speedValid?`Minimum paced time: ${(Math.max(0,text.length-1)*delay/1000+text.length*.025+(docMode()?(text.slice(0,-1).match(/\n/g)||[]).length*Math.max(0,300-delay)/1000:0)+([...text].filter(c=>/[A-Z~!@#$%^&*()_+{}|:"<>?]/.test(c)).length*.03)+Math.floor(Math.max(0,text.length-1)/16)*.2+.5+wait).toFixed(1)} s (plus browser overhead)`:!text.trim()?'Paste or type a command to get started.':'Use printable ASCII (4,000 per command or 40,000 per document).';
  $('start').disabled=busy||!t||!valid||!speedValid||(docMode()&&!$('confirmdoc').checked); $('stop').disabled=!running&&!pending;
  for(const id of ['target','command','clear','paste','refresh','delay','countdown','line'])$(id).disabled=busy||(id==='target'&&!tabs.length);
  $('prev').disabled=busy||selected<=0;$('next').disabled=busy||selected>=lines.length-1;
