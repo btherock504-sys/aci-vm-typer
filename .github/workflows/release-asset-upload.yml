@@ -1,0 +1,29 @@
+name: release-asset-upload
+
+on:
+  push:
+    branches: [ci/release-asset-upload]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.6.2
+      - name: Build ZIP
+        run: |
+          mkdir -p dist/ACI-VM-Typer
+          cp manifest.json panel.js background.js panel.html panel.css lines.js README.md dist/ACI-VM-Typer/
+          cp -r tests dist/ACI-VM-Typer/
+          (cd dist && zip -r ../ACI-VM-Typer-v0.6.2-custom-icon.zip ACI-VM-Typer)
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v0.6.2 ACI-VM-Typer-v0.6.2-custom-icon.zip --clobber -R btherock504-sys/aci-vm-typer
+          gh release upload v0.6.0 ACI-VM-Typer-v0.6.2-custom-icon.zip --clobber -R btherock504-sys/aci-vm-typer
