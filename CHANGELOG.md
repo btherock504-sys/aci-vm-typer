@@ -2,6 +2,17 @@
 
 All notable changes to ACI VM Typer are documented here.
 
+## v0.6.2 — Custom Icon
+
+- Added a custom keyboard icon for the Chrome toolbar, extension management page, panel header and page favicon.
+- Kept the compact interface, permissions and typing code from v0.6.1.
+
+## v0.6.1 — Compact Interface
+
+- Pop-out window now opens compact (390 × 340 pixels) and stays resizable.
+- Type and Stop, estimate, progress and status stay visible while editor and settings scroll above.
+- Side panel keeps its actions visible too.
+
 ## v0.6.0 — Continuous Typing
 
 - Added continuous multiline typing mode.

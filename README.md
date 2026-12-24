@@ -25,6 +25,7 @@ New here? Read the [step-by-step tutorial](TUTORIAL.md) with screenshots for ins
 - **Pop-out Window:** Use the extension in a separate, resizable window.
 - **Modern Interface:** Minimalist Apple-inspired design with light and dark themes.
 - **Emergency Stop:** Interrupt typing when needed.
+- **Custom Icon:** Keyboard artwork in the Chrome toolbar, extension page, panel header and favicon.
 - **Local Processing:** Text is processed locally without an external application server.
 
 ## Requirements
@@ -109,6 +110,7 @@ aci-vm-typer/
 ├── panel.css          Interface styles
 ├── panel.js           Interface logic
 ├── lines.js           Line splitting and validation helpers
+├── icons/             Extension and panel icons
 ├── tests/             Node.js checks run with mocked Chrome APIs
 ├── README.md
 ├── TUTORIAL.md        Step-by-step guide with screenshots

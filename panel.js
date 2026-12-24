@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const isPopup=new URLSearchParams(location.search).has('popup');
+if(isPopup)document.documentElement.classList.add('popup');
 let preferredTarget='',initialized=false,opening=false;
 let tabs=[],running=false,refreshing=false,polling=false,pending=false,stopRequested=false,reading=false,lines=[''],selected=0;
 const docMode=()=>$('mode').value==='document';

@@ -101,7 +101,7 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
       const draft=m.draft||{};
       if(typeof draft.text!=='string'||draft.text.length>40000)throw Error('Invalid draft');
       await chrome.storage.session.set({draft:{text:draft.text,selected:Number(draft.selected)||0,target:String(draft.target||''),mode:draft.mode==='document'?'document':'line'}});
-      try {const w=await chrome.windows.create({url:chrome.runtime.getURL('panel.html')+'?popup=1',type:'popup',width:390,height:690,focused:true});return {id:w.id};}
+      try {const w=await chrome.windows.create({url:chrome.runtime.getURL('panel.html')+'?popup=1',type:'popup',width:390,height:340,focused:true});return {id:w.id};}
       catch(e){await chrome.storage.session.remove('draft');throw e;}
     }
     if(m.type==='status')return status();
