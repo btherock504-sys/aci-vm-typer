@@ -14,16 +14,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.6.2
-      - name: Build ZIP
+          ref: main
+      - name: Add icons to main
         run: |
-          mkdir -p dist/ACI-VM-Typer
-          cp manifest.json panel.js background.js panel.html panel.css lines.js README.md dist/ACI-VM-Typer/
-          cp -r tests dist/ACI-VM-Typer/
-          (cd dist && zip -r ../ACI-VM-Typer-v0.6.2-custom-icon.zip ACI-VM-Typer)
-      - name: Upload release assets
+          mkdir -p icons
+          curl -fsSL -o icons/icon16.png 'https://6e5a40dd9362fb315de7ecbaad2ca12b.r2.cloudflarestorage.com/freebuff-cloud-prod/artifacts/70126ea3d4370e9274dd435eb3a5b4258935c72d18ff94ecfbfefef697747817/01a2a64f-4e15-79f9-b65b-a0e5c8759123/assets/206bf49179b3ecedbe4f6bfa209876ea842c6d4466428ceea64ba32806c93d94.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=6e87359b587aa6153ddb49aab6a54cf0%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T042923Z&X-Amz-Expires=600&X-Amz-Signature=1a14ce14e4234fdeaf83846306aefbb8c006d353841dac6816224d30a58ce161&X-Amz-SignedHeaders=host&x-id=GetObject'
+          curl -fsSL -o icons/icon32.png 'https://6e5a40dd9362fb315de7ecbaad2ca12b.r2.cloudflarestorage.com/freebuff-cloud-prod/artifacts/70126ea3d4370e9274dd435eb3a5b4258935c72d18ff94ecfbfefef697747817/01a2a64f-4e15-79f9-b65b-a0e5c8759123/assets/950a1b8e3e5091bb92d5c51fd091b80833aceb2d0f36cbb4d9ce357257f42759.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=6e87359b587aa6153ddb49aab6a54cf0%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T042934Z&X-Amz-Expires=600&X-Amz-Signature=a47016d6172f39eb6c3f73f9aad9397cf1e72286889f5c4cf1ded326cda54a83&X-Amz-SignedHeaders=host&x-id=GetObject'
+          curl -fsSL -o icons/icon48.png 'https://6e5a40dd9362fb315de7ecbaad2ca12b.r2.cloudflarestorage.com/freebuff-cloud-prod/artifacts/70126ea3d4370e9274dd435eb3a5b4258935c72d18ff94ecfbfefef697747817/01a2a64f-4e15-79f9-b65b-a0e5c8759123/assets/7c175e90d9a8996518c592427e96f974b8f44eaf4df4b9f3db4b3f6271e4bdf6.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=6e87359b587aa6153ddb49aab6a54cf0%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T042935Z&X-Amz-Expires=600&X-Amz-Signature=843040fbb8e7bb85a676ea5aa7a785afaaa27ad0383f210756660437f3f6dcbc&X-Amz-SignedHeaders=host&x-id=GetObject'
+          curl -fsSL -o icons/icon128.png 'https://6e5a40dd9362fb315de7ecbaad2ca12b.r2.cloudflarestorage.com/freebuff-cloud-prod/artifacts/70126ea3d4370e9274dd435eb3a5b4258935c72d18ff94ecfbfefef697747817/01a2a64f-4e15-79f9-b65b-a0e5c8759123/assets/15924328c3713c7e8fe8a18127f915097d7f9a5529938b0e1eccf4abee667cc4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=6e87359b587aa6153ddb49aab6a54cf0%2F20261224%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261224T042935Z&X-Amz-Expires=600&X-Amz-Signature=93eefaa014c8ea4b836dfb113dcbfb700eb2e3337e7ad1f0a8dd1d4b591215f9&X-Amz-SignedHeaders=host&x-id=GetObject'
+          cat > /tmp/icon-checksums <<'EOF'
+          206bf49179b3ecedbe4f6bfa209876ea842c6d4466428ceea64ba32806c93d94  icons/icon16.png
+          950a1b8e3e5091bb92d5c51fd091b80833aceb2d0f36cbb4d9ce357257f42759  icons/icon32.png
+          7c175e90d9a8996518c592427e96f974b8f44eaf4df4b9f3db4b3f6271e4bdf6  icons/icon48.png
+          15924328c3713c7e8fe8a18127f915097d7f9a5529938b0e1eccf4abee667cc4  icons/icon128.png
+          EOF
+          sha256sum -c /tmp/icon-checksums
+          git config user.name "btherock504-sys"
+          git config user.email "353585405+btherock504-sys@users.noreply.github.com"
+          git add icons
+          git commit -m "Add v0.6.2 extension icons" -m "Co-authored-by: Gintoki504 <88699459+Gintoki504@users.noreply.github.com>"
+          git push origin main
+      - name: Rebuild and upload ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p dist/ACI-VM-Typer
+          cp manifest.json panel.js background.js panel.html panel.css lines.js README.md dist/ACI-VM-Typer/
+          cp -r tests icons dist/ACI-VM-Typer/
+          (cd dist && zip -r ../ACI-VM-Typer-v0.6.2-custom-icon.zip ACI-VM-Typer)
           gh release upload v0.6.2 ACI-VM-Typer-v0.6.2-custom-icon.zip --clobber -R btherock504-sys/aci-vm-typer
           gh release upload v0.6.0 ACI-VM-Typer-v0.6.2-custom-icon.zip --clobber -R btherock504-sys/aci-vm-typer
