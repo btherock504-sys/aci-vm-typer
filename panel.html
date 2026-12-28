@@ -11,7 +11,6 @@
 <main>
   <header class="app-header">
     <div class="brand">
-      <span class="logo" aria-hidden="true"><img src="icons/icon128.png" alt=""></span>
       <div><h1>VM Typer</h1><small>ACI Learning</small></div>
     </div>
     <div class="header-actions">
@@ -61,21 +60,22 @@
         <button id="settings-back" class="icon-button" aria-label="Back to typing" title="Back to typing (Esc)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg>
         </button>
-        <h2 id="settings-title">Settings</h2><span class="version muted">v0.6.6</span>
+        <h2 id="settings-title">Settings</h2><span class="version muted">v0.6.9</span>
       </div>
       <section class="settings-card" aria-labelledby="typing-title">
         <h3 id="typing-title">Typing</h3>
         <div class="row">
-          <div class="field"><label for="delay">Base delay (ms)</label><input id="delay" type="number" min="10" max="300" step="1" value="10" inputmode="numeric" aria-describedby="speed-help"></div>
+          <div class="field"><label for="delay">Base delay (ms)</label><input id="delay" type="number" min="3" max="300" step="1" value="10" inputmode="numeric" aria-describedby="speed-help"></div>
           <div class="field"><label for="countdown">Time to focus VM</label><select id="countdown"><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option></select></div>
         </div>
         <div class="presets" role="group" aria-label="Typing speed presets">
+          <button data-speed="3" aria-pressed="false">Turbo <span>3 ms</span></button>
           <button data-speed="10" aria-pressed="true">Fast <span>10 ms</span></button>
           <button data-speed="80" aria-pressed="false">Normal <span>80 ms</span></button>
           <button data-speed="180" aria-pressed="false">Stable <span>180 ms</span></button>
           <button data-speed="250" aria-pressed="false">Slow <span>250 ms</span></button>
         </div>
-        <p id="speed-help" class="muted">10 ms is an experimental base delay, not the total time per character. Try Stable or Slow if characters are missed.</p>
+        <p id="speed-help" class="muted">3 ms is an experimental base delay, not the total time per character. Try Stable or Slow if characters are missed.</p>
         <div id="modepanel" class="field">
           <label for="mode">Typing mode</label>
           <select id="mode"><option value="auto">Automatic — detect line breaks</option><option value="line">One line — shell commands</option></select>
@@ -86,7 +86,7 @@
         <details class="advanced"><summary>Timing details</summary><div class="details-body"><p id="effective" class="muted"></p><p id="estimate" class="muted"></p><p class="muted">Key holds, Shift settling, burst pauses and extra document spacing still apply. The estimate excludes browser and VM overhead.</p></div></details>
       </section>
       <section class="settings-card" aria-labelledby="appearance-title">
-        <div class="heading"><h3 id="appearance-title">Appearance</h3><label for="theme" class="sr-only">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+        <div class="heading"><h3 id="appearance-title">Appearance</h3><label for="theme" class="sr-only">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark" selected>Dark</option></select></div>
       </section>
       <details id="verify" class="settings-card">
         <summary>Verify received text</summary>

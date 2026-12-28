@@ -1,6 +1,6 @@
 'use strict';
 // One timing policy for the panel estimate and the background dispatcher.
-const VM_TIMING = Object.freeze({hold:40,shift:30,attach:500,burstSize:12,burstPause:300,minDelay:10,maxDelay:300,defaultDelay:10,stableDelay:180,newline:550,space:220,repeatExtra:100});
+const VM_TIMING = Object.freeze({hold:40,shift:30,attach:500,burstSize:12,burstPause:300,minDelay:3,maxDelay:300,defaultDelay:10,stableDelay:180,newline:550,space:220,repeatExtra:100});
 function validDelay(n){return Number.isInteger(n)&&n>=VM_TIMING.minDelay&&n<=VM_TIMING.maxDelay;}
 function effectiveDelay(value){const n=Number(value);return Math.max(VM_TIMING.minDelay,Math.min(VM_TIMING.maxDelay,Number.isFinite(n)?Math.round(n):VM_TIMING.stableDelay));}
 function usesShift(c){return /[A-Z~!@#$%^&*()_+{}|:"<>?]/.test(c);}

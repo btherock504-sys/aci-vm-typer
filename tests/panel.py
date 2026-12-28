@@ -189,7 +189,11 @@ def run():
         expect(page.locator('#delay')).to_have_value('180')
         page.locator('[data-speed="10"]').click()
         expect(page.locator('#delay')).to_have_value('10')
-        page.locator('#delay').fill('9')
+        page.locator('[data-speed="3"]').click()
+        expect(page.locator('#delay')).to_have_value('3')
+        assert page.evaluate('saved.delay') == 3
+        page.locator('[data-speed="10"]').click()
+        page.locator('#delay').fill('2')
         expect(page.locator('#validation')).to_be_visible()
         expect(page.locator('#delay')).to_have_attribute('aria-invalid', 'true')
         page.locator('#settings-done').click()
@@ -288,14 +292,14 @@ def run():
         pending.close()
 
         # Narrow/short pop-outs: no horizontal overflow and actions stay on-screen.
-        for width, height in ((360, 310), (360, 300), (320, 280), (280, 260), (390, 340)):
+        for width, height in ((360, 310), (360, 300), (320, 280), (280, 260), (390, 340), (420, 430)):
             compact = new_page(popup=True, size=(width, height))
             compact.locator('#command').fill('first\n\nlast\n')
             for selector in ('#start', '#stop', '#settings-toggle', '#editorwarning'):
                 on_screen(compact, selector)
             assert compact.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert compact.locator('#typing-view').evaluate('(node)=>node.scrollWidth<=node.clientWidth')
-            if width >= 360 and height >= 300:
+            if width >= 420 and height >= 430:
                 for selector in ('#target', '#paste', '#clear', '#detected'):
                     on_screen(compact, selector)
                 assert compact.locator('#typing-view').evaluate('(node)=>node.scrollHeight<=node.clientHeight'), (width, height)

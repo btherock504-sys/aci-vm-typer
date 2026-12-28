@@ -1,67 +1,16 @@
-# ACI VM Typer v0.6.6 — Compact Glass Interface
+# ACI VM Typer v0.6.9 — Dark Chroma Glass
 
-An experimental Chrome MV3 typing utility for authorized ACI training labs. This release gives the existing compact interface a frosted-glass finish. It does not change the typing engine, permissions, storage schema or requested pop-out size.
+Readability update for the existing authorized ACI training-lab utility. Dark graphite glass is the default for new installations; existing saved System/Light/Dark preferences are retained. Choose Settings → Appearance → Dark to switch an existing installation.
 
-## What's new
-
-- **Light and dark glass:** translucent cards, static cyan/blue/violet background gradients, blurred backdrops, subtle inner highlights, rounded borders and soft shadows.
-- **Matching Settings:** glass styling is applied to the existing Settings view. No extra controls were added to the main view.
-- **Readable foregrounds:** text remains opaque; native dropdown options use solid backgrounds. Keyboard focus, selected speed, warnings, disabled controls and Stop remain distinguishable.
-- **Accessibility fallbacks:** reduced-transparency and increased-contrast preferences remove the blur and use solid surfaces; reduced motion disables transitions; forced-color mode uses system colors. No animated backgrounds, image downloads, extra permissions, remote services or new JavaScript timers were added.
-- **Same compact workflow:** the 360 × 340 pop-out request, automatic line-break detection, 10 ms default base delay, manual one-line mode, explicit Type action, editor-only block warning, Stop, draft preservation and saved preferences are unchanged.
-
-**Scope of the glass effect:** This is styling inside the extension document. Its own gradient background supplies the color behind the translucent cards. This release does not implement a desktop-transparent native window or show the underlying VM through the pop-out.
-
-## Everyday use
-
-Select the target VM, paste the source, review the detected mode and click Type. Click inside the VM during the focus countdown. Speed, focus countdown, manual mode, theme, timing details, received-text verification and help remain in Settings. Back, Done or Escape returns to typing without clearing the draft. Stop remains accessible during pending or running jobs, including while Settings is open.
-
-Appearance remains **Settings → Appearance → System / Light / Dark**. The glass treatment applies automatically to both themes; there is no new checkbox to enable it.
-
-**Typing safety remains unchanged:** continuous blocks are for plain-text editors because existing line breaks send Enter. Detection uses source text, not the application inside the VM. A sent-event count does not prove guest receipt. The 10 ms setting is a base post-release delay, not a guaranteed end-to-end character interval. Key holds, modifier settling and document spacing still apply.
+- Neutral charcoal and silver surfaces, subtle translucency, larger text (14px editor), larger controls and 42px action buttons. Semantic warning/Stop colors remain.
+- Pop-out requests 420 × 460 instead of 360 × 340. Smaller windows can scroll content above the pinned actions. System and Light options remain available with neutral styling.
+- Adds an optional experimental Turbo (3 ms) base delay, retaining the 10 ms default, all existing timing safeguards and saved preferences. UI uses Segoe UI Variable / Inter / Arial fallbacks and the editor uses Cascadia Mono / JetBrains Mono / Consolas fallbacks; fonts depend on local installation. Permissions, icons and background worker are unchanged.
 
 ## Install or update
-
-Extract the ZIP and use the `ACI-VM-Typer` folder containing `manifest.json`. For an existing unpacked installation, replace the files in the same extension folder and click **Reload** in `chrome://extensions`. Close old VM Typer panels/pop-outs and reopen the interface. Keep the same installed extension identity to retain its local preferences; a separately loaded copy may use different storage.
-
-For a new unpacked installation, enable Developer mode and choose **Load unpacked**. The manifest still specifies Chrome 118 or later; this release was locally rendered and tested with Chromium 144, not Chrome 118.
+Extract the ZIP and replace the files in the existing unpacked extension folder, then select Reload in chrome://extensions. Close and reopen any existing panels. For a new install, select Load unpacked and choose the folder containing manifest.json.
 
 ## Validation
-
-From the extension folder:
-
-```sh
-node --check panel.js
-node --check background.js
-node --check lines.js
-node --check timing.js
-node tests/check.cjs
-node tests/lines.cjs
-node tests/stability.cjs
-node tests/timing.cjs
-node tests/popout.cjs
-python tests/panel.py
-python tests/glass.py
-```
-
-The browser tests require Python Playwright and Chromium. `CHROMIUM_EXECUTABLE` can point to an installed Chromium executable. `UI_SCREENSHOT_DIR` optionally saves screenshots of the actual checked-in UI using simulated VM data. The suites inline local assets into `about:blank` and mock Chrome/clipboard APIs. They do not contact a live VM.
-
-`tests/panel.py` retains the functional regression checks; it now has a main guard so `tests/glass.py` can reuse its local page harness. The glass suite checks both themes, system/manual appearance, focus, five compact sizes per theme, Settings navigation, reduced transparency/motion, increased contrast, forced colors and the no-blur fallback declaration branch. The last check simulates that CSS branch in Chromium; it is not a separate old-browser test.
-
-See `TEST_RESULTS.md` for the exact checks and limitations. Real extension installation, OS window transparency/decorations, formal accessibility conformance and live ACI VM text delivery/performance are not verified by these local tests.
-
-## GitHub handoff
-
-Use `GITHUB_UPDATE_PROMPT.md` with the ZIP to update the repository. This package is source code, not evidence of a GitHub commit, push or published release.
-
-## CSS implementation references
-
-- [MDN: backdrop-filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter) — filtering behind partially transparent elements.
-- [Chrome Developers: CSS prefers-reduced-transparency](https://developer.chrome.com/blog/css-prefers-reduced-transparency) — adapting surfaces to the user's reduced-transparency preference.
-
-References checked December 28, 2026. Product behavior and local test results above are based on this package's source and executed tests, not on those external articles.
-
----
+See TEST_RESULTS.md. Run `node tests/check.cjs`, `node tests/lines.cjs`, `node tests/stability.cjs`, `node tests/timing.cjs`, `node tests/popout.cjs`, `python tests/panel.py` and `python tests/glass.py`. Browser tests use mocked extension APIs, not live VMs. Glass is rendered within the page, not through the native window.
 
 ## Archived v0.6.5 and earlier documentation
 

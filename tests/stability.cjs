@@ -17,6 +17,7 @@ async function test(text,delay=180,documentMode=text.includes('\n')){events=[];w
  r=await test('A  a\n\nb',50,true);assert.equal(r.done,7);assert.equal(waits.reduce((a,b)=>a+b,0),exec('pacedTime("A  a\\n\\nb",50,true,0)'));assert.equal(events.filter(e=>e.type==='keyDown').map(e=>e.key).join('|'),'A| | |a|Enter|Enter|b');
  r=await test('ab',10);assert.equal(r.done,2);assert.ok(waits.includes(10));assert.equal(waits.reduce((a,b)=>a+b,0),590);
  r=await test('abc\n\ndef\n',10,true);assert.equal(r.done,9);assert.ok(waits.includes(10));assert.equal(waits.reduce((a,b)=>a+b,0),exec('pacedTime("abc\\n\\ndef\\n",10,true,0)'));assert.equal(events.filter(e=>e.type==='keyDown').map(e=>e.key).join('|'),'a|b|c|Enter|Enter|d|e|f|Enter');
- focused=false;r=await test('a');assert.equal(events.length,0);assert.match(r.message,/not focused/);assert.equal(detachCount,9);
+ r=await test('ab',3);assert.equal(r.done,2);assert.ok(waits.includes(3));assert.equal(waits.reduce((a,b)=>a+b,0),583);
+ focused=false;r=await test('a');assert.equal(events.length,0);assert.match(r.message,/not focused/);assert.equal(detachCount,10);
  console.log('PASS: keyboard event order, timed holds, modifier settling, burst pause, key-up retry, failed key-down cleanup, cancellation cleanup, focus guard, debugger detach.');
 })().catch(e=>{console.error(e);process.exitCode=1});

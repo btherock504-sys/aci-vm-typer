@@ -32,7 +32,7 @@ function message(request, url = 'chrome-extension://test/panel.html') {
   assert.equal((await message({type:'popout', draft})).data.id, 12);
   assert.deepEqual(JSON.parse(JSON.stringify(stored.draft)), draft);
   assert.deepEqual(JSON.parse(JSON.stringify(created)), {
-    url: 'chrome-extension://test/panel.html?popup=1', type:'popup', width:360, height:340, focused:true
+    url: 'chrome-extension://test/panel.html?popup=1', type:'popup', width:420, height:460, focused:true
   });
   assert.match((await message({type:'popout', draft:{text:'a'.repeat(40001)}})).error, /Invalid draft/);
   assert.match((await message({type:'popout', draft}, 'https://example.org')).error, /Invalid sender/);
@@ -42,5 +42,5 @@ function message(request, url = 'chrome-extension://test/panel.html') {
   failCreate = true;
   assert.match((await message({type:'popout', draft})).error, /Window creation failed/);
   assert.equal(stored, undefined);
-  console.log('PASS: 360×340 pop-out request, exact draft transfer, invalid draft/sender rejection, active-job guard and failure cleanup.');
+  console.log('PASS: 420×460 pop-out request, exact draft transfer, invalid draft/sender rejection, active-job guard and failure cleanup.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

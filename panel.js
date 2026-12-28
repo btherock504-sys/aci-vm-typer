@@ -55,14 +55,14 @@ function update() {
   $('estimate').textContent = valid && speedValid
     ? `Minimum paced time: ${(pacedTime(text, delay, documentMode, wait) / 1000).toFixed(1)} s (including countdown, plus browser overhead).`
     : !hasSource ? 'Paste or type text to see a timing estimate.'
-    : !speedValid ? 'Enter a whole-number delay from 10 to 300 ms.'
+    : !speedValid ? 'Enter a whole-number delay from 3 to 300 ms.'
     : 'Use printable ASCII (4,000 per command or 40,000 per block).';
-  $('effective').textContent = !speedValid ? 'The base delay must be a whole number from 10 to 300 ms.'
+  $('effective').textContent = !speedValid ? 'The base delay must be a whole number from 3 to 300 ms.'
     : documentMode ? `Document base delay: ${effective} ms after key release; extra spacing for repeats, spaces and line breaks.`
     : `Command base delay: ${effective} ms after key release. Key holds and Shift settling are additional.`;
 
   let validation = '';
-  if (!speedValid) validation = 'Set a whole-number delay from 10 to 300 ms in Settings.';
+  if (!speedValid) validation = 'Set a whole-number delay from 3 to 300 ms in Settings.';
   else if (hasSource && !valid) validation = !text.trim() ? 'Enter text, or choose a nonblank line.'
     : 'Use printable ASCII only: up to 4,000 characters per command or 40,000 per block.';
   else if (hasSource && !target) validation = tabs.length ? 'Choose the target VM above.' : 'Open an ACI lab, then refresh the target list.';

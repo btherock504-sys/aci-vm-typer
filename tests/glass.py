@@ -12,7 +12,7 @@ from panel import source_html, on_screen, open_settings
 
 SURFACES = ['.settings-button', '.target-row', '.editor-card', '.settings-card', '.stop-button']
 THEMES = ['light', 'dark']
-SIZES = [(360, 310), (360, 300), (320, 280), (280, 260), (390, 340)]
+SIZES = [(360, 310), (360, 300), (320, 280), (280, 260), (390, 340), (420, 430)]
 
 
 def style(page, selector, prop):
@@ -178,7 +178,7 @@ def run():
         assert not errors, errors
         assert not [url for url in requests if url.startswith(('http:', 'https:'))], requests
         browser.close()
-        print('PASS: Glass surfaces in light/dark; opaque foreground text/native options; system/manual themes; keyboard focus; five compact sizes in both themes; Settings draft retention; reduced transparency/motion; increased contrast; forced colors; simulated no-blur fallback branch; no unexpected HTTP requests or page errors. Extension APIs are mocked; no live VM testing.')
+        print('PASS: Glass surfaces in light/dark; opaque foreground text/native options; system/manual themes; keyboard focus; six compact sizes in both themes; Settings draft retention; reduced transparency/motion; increased contrast; forced colors; simulated no-blur fallback branch; no unexpected HTTP requests or page errors. Extension APIs are mocked; no live VM testing.')
 
 
 if __name__ == '__main__':
