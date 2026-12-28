@@ -1,3 +1,65 @@
+# ACI VM Typer v0.6.5 — Compact pop-out & dedicated Settings
+
+An experimental Chrome MV3 typing utility for authorized ACI training labs. This release reorganizes the interface without changing the keyboard dispatch or timing policy. The manifest still requires Chrome 118 or later.
+
+## What's new
+
+- **Smaller pop-out:** requests a 360 × 340 window, down from 390 × 340. Actual content space depends on browser/window decorations. The same compact interface is used in the side panel.
+- **Focused main view:** target VM, source text, Paste/Clear, a detected-mode badge, and Type/Stop. The source editor uses the available space and scrolls internally for longer text.
+- **Dedicated Settings view:** speed presets, custom base delay, focus countdown, manual one-line override, theme, timing estimates, text verification and help are off the main screen. Settings opens inside the existing window rather than expanding or opening another one.
+- **Visible actions:** Type and Stop sit below the scrollable content. Settings replaces Type with Done; Stop remains available for a pending or running job. Back, Done or Escape returns to typing. Opening Settings does not send text or clear the draft.
+- **Useful shortcuts:** click the detected-mode badge to open the mode setting, or the small speed/countdown label to open the delay setting. The line picker appears in the main view only when the manual one-line override is needed for multiline source.
+- **Unchanged typing behavior:** automatic detection, the 10 ms default base delay, exact source preservation, explicit Start, the text-editor warning, keyboard safeguards and the original permission set are retained. The background worker changes only the requested pop-out width.
+- **Preference compatibility:** valid v0.6.4 delay, countdown and theme settings are retained using the existing storage schema. The manual mode override remains workspace-specific, as before, and transfers with a pop-out draft. Invalid custom delays disable typing and are not saved.
+
+## Everyday use
+
+1. Select the correct ACI VM at the top. A single matching tab is selected automatically; multiple tabs require a selection.
+2. Paste or type your source and review the mode badge. Detection uses actual line breaks, not visual wrapping or the guest application.
+3. Click **Type text** for one line or **Type block in editor** for a continuous block, then click inside the VM during the countdown. Typing never starts merely because text was pasted or Settings was opened.
+4. Use **Settings → Typing mode → One line — shell commands** for shell commands in multiline source. Choose the line in the main view and press Enter in the VM yourself when appropriate.
+5. To check delivery, use **Settings → Verify received text**, if the VM allows copying text back. Compare uses the last text submitted from this workspace, or the current source selection before the first run.
+
+**Safety:** Continuous blocks are for plain-text editors only: existing line breaks send Enter. The extension cannot identify the application inside the VM. A browser event count does not confirm guest receipt. The 10 ms value is only the base post-release delay; key holds, modifier settling and document spacing still apply. Stop and inspect the guest text before retrying an interrupted or incomplete run.
+
+## Install or update
+
+Extract the ZIP and select the `ACI-VM-Typer` folder containing `manifest.json` with **Load unpacked** on `chrome://extensions` (Developer mode enabled). For an existing unpacked installation, replace the files in the same extension folder, then click **Reload**. Close any old VM Typer panels/pop-outs and open the interface again. Disable duplicate older copies.
+
+Existing locally saved preferences can be retained when updating the same installed extension. A separately loaded copy or different extension identity may have different storage.
+
+## Validation
+
+Run these five Node.js scripts from the extension folder:
+
+```sh
+node tests/check.cjs
+node tests/lines.cjs
+node tests/stability.cjs
+node tests/timing.cjs
+node tests/popout.cjs
+```
+
+The optional browser regression suite requires Python Playwright and Chromium:
+
+```sh
+python tests/panel.py
+```
+
+Set `CHROMIUM_EXECUTABLE` when Chromium is not on PATH. Set `UI_SCREENSHOT_DIR` to save the light, dark, multiline and Settings previews. The test inlines the actual checked-in assets into `about:blank` and mocks the Chrome/clipboard APIs; it does not contact a remote site or VM.
+
+See `TEST_RESULTS.md` for the checks run for this release. Real Chrome extension installation, OS-specific window decorations, screen-reader use and live ACI VM text delivery have not been tested. Fast typing remains experimental; this UI release does not claim to resolve delivery issues on a real VM.
+
+## GitHub handoff
+
+`GITHUB_UPDATE_PROMPT.md` provides a repository-update prompt. This ZIP is an updated source artifact, not evidence of a commit, push or published GitHub release.
+
+---
+
+## Archived v0.6.4 release documentation
+
+The following is preserved from the supplied v0.6.4 source. Its UI descriptions and validation statements refer to that earlier release, not to a separate test of v0.6.5.
+
 # ACI VM Typer v0.6.4 — Automatic mode detection and Fast typing
 
 Independent experimental Chrome MV3 extension for authorized ACI training labs. Requires Chrome 118+. The compact interface, custom icons, supported `/lab/` and `/console/` URLs, local-only design and existing permission set are unchanged.

@@ -2,6 +2,15 @@
 
 All notable changes to ACI VM Typer are documented here.
 
+## v0.6.5 — Compact Pop-out & Dedicated Settings
+
+- Pop-out window request is now 360 × 340, down from 390 × 340.
+- Main view is simplified: target VM, text editor, Paste/Clear, detected mode, Type/Stop and status.
+- Delay, presets, countdown, manual mode, appearance, timing estimates, text verification and help moved to a dedicated Settings view.
+- Draft is kept across Settings, Back, Done and Escape. Stop stays available for pending or running jobs.
+- Typing behavior, safeguards, permissions, icons and v0.6.4 preferences are retained.
+- Updated manifest, README, version labels and tests.
+
 ## v0.6.4 — Automatic Mode Detection & Fast Typing
 
 - Automatically detect single-line and continuous text. A single line uses command mode; any real line break selects Continuous document mode.
