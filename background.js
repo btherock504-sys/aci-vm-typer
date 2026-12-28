@@ -1,3 +1,4 @@
+importScripts('timing.js');
 const ORIGIN = 'https://labs.acilearning.com';
 function kind(url) {
   try {
@@ -41,7 +42,7 @@ function mapping(c) {
   return {key:c,code,windowsVirtualKeyCode:vk,modifiers:shift||/[A-Z]/.test(c)?8:0,unmodifiedText};
 }
 // Conservative timings: key holds and modifier settling are separate from the user delay.
-const KEY_HOLD=25, SHIFT_SETTLE=15, ATTACH_SETTLE=500, BURST_SIZE=16, BURST_PAUSE=200;
+const {hold:KEY_HOLD,shift:SHIFT_SETTLE,attach:ATTACH_SETTLE,burstSize:BURST_SIZE,burstPause:BURST_PAUSE}=VM_TIMING;
 async function pause(j,ms) {
   for(let left=ms;left>0;left-=Math.min(left,50)){ensure(j);await sleep(Math.min(left,50));}
   ensure(j);
@@ -70,6 +71,7 @@ async function sendCharacter(j,c,dispatch) {
   if(failure)throw failure;
 }
 async function run(j,text,delay) {
+  delay=effectiveDelay(delay);
   const target={tabId:j.id}; let attached=false;
   const dispatch = params => chrome.debugger.sendCommand(target,'Input.dispatchKeyEvent',params);
   try {
@@ -77,13 +79,14 @@ async function run(j,text,delay) {
     await check(j); j.message='Connecting debugger…';
     await chrome.debugger.attach(target,'1.3'); attached=true;
     j.message='Connection settling…';await pause(j,ATTACH_SETTLE);await check(j);
-    for(const c of text) {
+    for(let i=0;i<text.length;i++) {
+      const c=text[i];
       await check(j); j.message='Sending keyboard events…';
       await sendCharacter(j,c,dispatch);
       j.done++;
-      if(j.done<j.total){await pause(j,c==='\n'?Math.max(delay,300):delay);if(j.done%BURST_SIZE===0){j.message='Brief typing pause…';await pause(j,BURST_PAUSE);}}
+      if(j.done<j.total){await pause(j,interKeyDelay(c,text[i+1],delay,!!j.documentMode));if(j.done%BURST_SIZE===0){j.message='Brief typing pause…';await pause(j,BURST_PAUSE);}}
     }
-    last={message:`Dispatched ${j.done} characters. Verify actual text in VM.`,done:j.done,total:j.total};
+    last={message:`Sent ${j.done} keyboard sequences. Guest receipt unverified; compare VM text.`,done:j.done,total:j.total};
   } catch(e) {last={message:`Stopped: ${e.message}. Check VM text before retrying; an interrupted character may have been sent.`,done:j.done,total:j.total};}
   finally {
     if(attached){j.message='Disconnecting debugger…';try{await chrome.debugger.detach(target);}catch(e){if(!j.cancel?.startsWith('Debugger detached:'))last.message+=' Debugger detach was not confirmed: '+e.message;}}
@@ -100,7 +103,7 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
       if(job)throw Error('Stop the current typing session first');
       const draft=m.draft||{};
       if(typeof draft.text!=='string'||draft.text.length>40000)throw Error('Invalid draft');
-      await chrome.storage.session.set({draft:{text:draft.text,selected:Number(draft.selected)||0,target:String(draft.target||''),mode:draft.mode==='document'?'document':'line'}});
+      await chrome.storage.session.set({draft:{text:draft.text,selected:Number(draft.selected)||0,target:String(draft.target||''),mode:draft.mode==='line'?'line':'auto'}});
       try {const w=await chrome.windows.create({url:chrome.runtime.getURL('panel.html')+'?popup=1',type:'popup',width:390,height:340,focused:true});return {id:w.id};}
       catch(e){await chrome.storage.session.remove('draft');throw e;}
     }
@@ -113,8 +116,8 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
       if(!Number.isInteger(m.id))throw Error('Select an ACI tab');
       const t=await chrome.tabs.get(m.id);if(!kind(t.url))throw Error('Select an ACI lab or console tab');
       if(job)throw Error('Already running');
-      job={id:t.id,url:t.url,cancel:null,done:0,total:m.text.length,message:'Starting',countdown:[2,3,5,8].includes(m.countdown)?m.countdown:5};
-      void run(job,m.text,Math.max(30,Math.min(300,Number(m.delay)||180)));return status();
+      job={id:t.id,url:t.url,cancel:null,done:0,total:m.text.length,documentMode:block,message:'Starting',countdown:[2,3,5,8].includes(m.countdown)?m.countdown:5};
+      void run(job,m.text,effectiveDelay(m.delay));return status();
     }
     throw Error('Unknown request');
   })().then(data=>reply({data}),e=>reply({error:e.message}));return true;

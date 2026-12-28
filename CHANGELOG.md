@@ -2,6 +2,15 @@
 
 All notable changes to ACI VM Typer are documented here.
 
+## v0.6.4 — Automatic Mode Detection & Fast Typing
+
+- Automatically detect single-line and continuous text. A single line uses command mode; any real line break selects Continuous document mode.
+- Removed the separate Continuous mode confirmation checkbox. The explicit Type button and the text-editor warning remain.
+- Added a 10 ms default base delay for both typing modes and a new Fast (10 ms) speed preset.
+- Kept manual one-line mode for shell commands as an override.
+- Kept the existing UI design, custom icons, permissions, security safeguards and text verification.
+- Updated the manifest, README, version labels and automated tests.
+
 ## v0.6.2 — Custom Icon
 
 - Added a custom keyboard icon for the Chrome toolbar, extension management page, panel header and page favicon.
