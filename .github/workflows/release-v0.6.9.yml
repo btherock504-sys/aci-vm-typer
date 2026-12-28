@@ -1,0 +1,75 @@
+name: release-v0.6.9
+
+on:
+  push:
+    branches: [ci/release-asset-upload]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply v0.6.9 update ZIP from commit 0304b4d
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/update.zip "https://raw.githubusercontent.com/btherock504-sys/aci-vm-typer/0304b4d6d0ab56fe2b6ac62af251361e3f22510a/.updates/ACI-VM-Typer-v0.6.9-dark-chroma.zip"
+          rm -rf /tmp/update
+          mkdir -p /tmp/update
+          unzip -q /tmp/update.zip -d /tmp/update
+          cp -a /tmp/update/ACI-VM-Typer/. .
+          rm -rf .updates
+      - name: Run Node test suites
+        run: |
+          set -euo pipefail
+          for t in tests/*.cjs; do
+            echo "=== RUN $t ==="
+            node "$t"
+          done
+      - name: Commit to main
+        run: |
+          set -euo pipefail
+          git config user.name "btherock504-sys"
+          git config user.email "353585405+btherock504-sys@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 1; fi
+          cat > /tmp/commit-msg.txt <<'EOF'
+          feat(ui): add dark chroma glass, 3 ms Turbo preset and revised font stacks
+
+          - Apply the v0.6.8/v0.6.9 update: dark chroma glass UI, revised glass styling and font stacks, header logo removed.
+          - Add the optional experimental Turbo (3 ms) base delay while keeping the 10 ms default and existing timing safeguards.
+          - Update manifest and README to 0.6.9, refresh tests, TEST_RESULTS.md and GITHUB_UPDATE_PROMPT.md.
+          - Remove the .updates update ZIP from the repository.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          Co-Authored-By: Gintoki504 <zorpresamortel@gmail.com>
+          EOF
+          git commit -F /tmp/commit-msg.txt
+          git push origin HEAD:main
+          echo "COMMIT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Create tag and GitHub release with ZIP asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cp /tmp/update.zip /tmp/ACI-VM-Typer-v0.6.9-dark-chroma.zip
+          cat > /tmp/release-notes.md <<'EOF'
+          **v0.6.9 — Dark Chroma Glass & 3 ms Turbo**
+
+          - Dark graphite glass is the default UI; existing saved System/Light/Dark preferences are kept. Larger text and controls, with a 420 x 460 pop-out request; smaller windows can scroll.
+          - Adds an optional experimental Turbo (3 ms) base delay. The 10 ms default, timing safeguards, permissions, icons and background worker are unchanged.
+          - Removed the panel header logo and revised local font stacks with fallbacks.
+          - Applies both the v0.6.8 dark chroma glass UI and the v0.6.9 typography changes.
+
+          **Tests:** all five Node.js suites pass (check, lines, stability, timing, popout). The Python Playwright browser suites were not run for v0.6.9; browser and live VM tests were not rerun, and live ACI VM delivery and real Chrome installation were not tested.
+
+          **Install:** extract the ZIP, open `chrome://extensions`, enable Developer mode, and load the `ACI-VM-Typer` folder as an unpacked extension.
+          EOF
+          gh release create v0.6.9 /tmp/ACI-VM-Typer-v0.6.9-dark-chroma.zip --target "$COMMIT_SHA" --title "v0.6.9 — Dark Chroma Glass & 3 ms Turbo" --notes-file /tmp/release-notes.md
