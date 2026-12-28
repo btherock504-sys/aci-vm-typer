@@ -2,6 +2,14 @@
 
 All notable changes to ACI VM Typer are documented here.
 
+## v0.6.6 — Compact Glass Interface
+
+- Restyled the compact pop-out and side panel with frosted-glass cards, translucent surfaces, soft cyan/blue/violet gradients and matching Settings.
+- Kept System, Light and Dark appearance, opaque text, solid native dropdowns and clear focus, selected, disabled and Stop states.
+- Added solid fallbacks for reduced transparency, increased contrast and missing backdrop blur. Supports reduced motion and forced colors. Static backgrounds only.
+- Layout, 360 x 340 pop-out, typing behavior, safeguards, icons, runtime JavaScript and permissions are unchanged.
+- Updated manifest, README, test report and glass regression tests.
+
 ## v0.6.5 — Compact Pop-out & Dedicated Settings
 
 - Pop-out window request is now 360 × 340, down from 390 × 340.
